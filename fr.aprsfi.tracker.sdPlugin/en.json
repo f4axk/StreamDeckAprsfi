@@ -1,0 +1,25 @@
+{
+  "Name": "APRS.fi Tracker",
+  "Category": "APRS.fi Tracker",
+  "Description": "Displays ONE APRS symbol and the selected callsign-SSID from aprs.fi.\nKey: repeated presses cycle SSIDs, long press opens aprs.fi.\nDial: previous / next station.\nDial push opens aprs.fi, touchscreen tap reconnects (only if connection is lost).\nWARNING: voltage (e.g. Batt=3.9V) is read from the station status; if missing, nothing is displayed.\nEnter: callsign-SSID list (e.g. F4AXK-7;F4AXK-9;F4AXK-10) separated by (;).\naprs.fi API key (aprs.fi → My Account), interval (300 s default, 60 s minimum).\nThe API key is free, but required: you can find it on aprs.fi under \"My Account\".",
+  "fr.aprsfi.tracker.station": {
+    "Name": "APRS Station",
+    "Tooltip": "APRS symbol and SSID for a tracked station on aprs.fi",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Previous / next station",
+        "Push": "Open aprs.fi",
+        "Touch": "Reconnect (if lost)"
+      }
+    }
+  },
+  "Localization": {
+    "pi": {
+      "stations": "Callsign-SSIDs (; separated)",
+      "apiKey": "aprs.fi API Key",
+      "interval": "Update interval (s)",
+      "accountHint": "Free API key available on aprs.fi → My Account",
+      "batteryHint": "Voltage read from status (e.g. Batt=3.9V)"
+    }
+  }
+}

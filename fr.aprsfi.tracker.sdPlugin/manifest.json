@@ -1,0 +1,57 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "SDKVersion": 3,
+  "UUID": "fr.aprsfi.tracker",
+  "Name": "APRS.fi Tracker",
+  "Version": "0.1.0.9",
+  "Author": "F4AXK",
+  "Description": "Affiche UN symbole APRS et l'indicatif-SSID choisi, d'après aprs.fi.\nTouche: appui succesif change ssid, long ouvre aprs.fi.\nBouton rotatif: station précédente/suivante.\nAppui sur le bouton ouvre aprs.fi,toucher tactile relance la connexion (uniquement si elle est perdue).\nATTENTION!! la tension (ex.`Batt=3.9V`) est lue le statut de la station. Si absente rien ne s'affiche.\nRenseigner: indicatif-SSID (F4AXK-7;F4AXK-9;FF4AXK-10) ssid séparateur (;).\nClé API aprs.fi (aprs.fi → Mon compte), intervalle (défaut 300 s, minimum 60 s).\nLa clé API est gratuite, mais nécessaire : elle se trouve sur aprs.fi, dans « Mon compte ».",
+  "Category": "APRS.fi Tracker",
+  "CategoryIcon": "imgs/category",
+  "Icon": "imgs/plugin",
+  "CodePath": "bin/plugin.js",
+  "Nodejs": {
+    "Version": "24"
+  },
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "fr.aprsfi.tracker.station",
+      "Name": "Station APRS",
+      "Tooltip": "Symbole APRS et SSID d'une station suivie sur aprs.fi",
+      "Icon": "imgs/action",
+      "PropertyInspectorPath": "ui/station.html",
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "imgs/key",
+          "TitleAlignment": "bottom",
+          "ShowTitle": false
+        }
+      ],
+      "Encoder": {
+        "layout": "layouts/station.json",
+        "TriggerDescription": {
+          "Rotate": "Station précédente / suivante",
+          "Push": "Ouvrir aprs.fi",
+          "Touch": "Relancer la connexion (si perdue)"
+        }
+      }
+    }
+  ]
+}

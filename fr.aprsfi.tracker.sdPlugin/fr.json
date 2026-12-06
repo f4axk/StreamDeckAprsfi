@@ -1,0 +1,25 @@
+{
+  "Name": "APRS.fi Tracker",
+  "Category": "APRS.fi Tracker",
+  "Description": "Affiche UN symbole APRS et l'indicatif-SSID choisi, d'après aprs.fi.\nTouche : appuis successifs changent le SSID, appui long ouvre aprs.fi.\nBouton rotatif : station précédente / suivante.\nAppui sur le bouton ouvre aprs.fi, toucher l'écran tactile relance la connexion (uniquement si elle est perdue).\nATTENTION : la tension (ex. Batt=3.9V) est lue dans le statut de la station ; si absente, rien ne s'affiche.\nRenseigner : indicatif-SSID (ex. F4AXK-7;F4AXK-9;F4AXK-10), séparateur (;).\nClé API aprs.fi (aprs.fi → Mon compte), intervalle (300 s par défaut, minimum 60 s).\nLa clé API est gratuite, mais nécessaire : elle se trouve sur aprs.fi, dans « Mon compte ».",
+  "fr.aprsfi.tracker.station": {
+    "Name": "Station APRS",
+    "Tooltip": "Symbole APRS et SSID d'une station suivie sur aprs.fi",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Station précédente / suivante",
+        "Push": "Ouvrir aprs.fi",
+        "Touch": "Relancer la connexion (si perdue)"
+      }
+    }
+  },
+  "Localization": {
+    "pi": {
+      "stations": "Indicatifs-SSID (séparés par ;)",
+      "apiKey": "Clé API aprs.fi",
+      "interval": "Intervalle de mise à jour (s)",
+      "accountHint": "Clé API gratuite disponible sur aprs.fi → Mon compte",
+      "batteryHint": "Tension lue dans le statut (ex. Batt=3.9V)"
+    }
+  }
+}
