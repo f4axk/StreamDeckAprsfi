@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <script src="https://sdpi-components.dev/releases/v4/sdpi-components.js"></script>
+</head>
+<body>
+  <sdpi-item label="Indicatifs-SSID">
+    <sdpi-textfield setting="call" placeholder="F4ABC-9;F4XYZ-1;F5DIG-3" required></sdpi-textfield>
+  </sdpi-item>
+  <sdpi-item label="Clé API aprs.fi">
+    <sdpi-password setting="apiKey" global required></sdpi-password>
+  </sdpi-item>
+  <sdpi-item label="Actualisation (s)">
+    <sdpi-textfield setting="interval" placeholder="300 (min. 60)" pattern="^[0-9]{2,5}$"></sdpi-textfield>
+  </sdpi-item>
+  <sdpi-item label="Inactif après (min)">
+    <sdpi-textfield setting="inactiveMin" global placeholder="60" pattern="^[0-9]{1,4}$"></sdpi-textfield>
+  </sdpi-item>
+  <sdpi-item label="Station inactive">
+    <sdpi-select setting="inactiveStyle" global default="label">
+      <option value="label">Afficher « inactif » + temps</option>
+      <option value="classic">Temps + tension (comme avant)</option>
+    </sdpi-select>
+  </sdpi-item>
+  <sdpi-item label="Dernière réception">
+    <sdpi-checkbox setting="showAge" default="true" label="Afficher « il y a … »"></sdpi-checkbox>
+  </sdpi-item>
+  <sdpi-item label="Batterie">
+    <sdpi-checkbox setting="showBattery" default="true" label="Afficher la tension si trouvée"></sdpi-checkbox>
+  </sdpi-item>
+  <sdpi-item>
+    <details>
+      <summary>Utilisation</summary>
+      <p>Plusieurs stations : séparez-les par <b>;</b> (max. 20).<br>
+      <b>Appui court</b> : station suivante.<br>
+      <b>Appui long</b> (0,6 s) : ouvre la station sur aprs.fi.<br>
+      <b>Stream Deck +</b> : tourner le bouton = station précédente/suivante ; appuyer sur le bouton = aprs.fi ; toucher l'écran = relancer la connexion (seulement si elle est perdue).<br>
+      <b>Actualisation commune</b> : toutes les touches et tous les boutons partagent <b>une seule requête groupée</b> et le même intervalle. C'est la <b>valeur la plus haute</b> saisie sur l'un d'eux qui s'applique à tous (minimum 60 s). Si aucune valeur n'est saisie, 300 s ; dès qu'une valeur est saisie, 300 s n'est plus utilisé.<br>
+      <b>Station inactive</b> : au-delà de ce délai sans réception (réglage commun, 60 min par défaut), la touche passe en orange avec le symbole atténué : au choix « inactif » + temps, ou temps + tension comme avant (réglage « Station inactive »). L'affichage se redessine toutes les 30 s sans interroger aprs.fi.<br>
+      <b>Clé API</b> : réglage commun, saisi <b>une seule fois</b> ; elle s'affiche et s'applique à tous les boutons et tous les Stream Deck.<br>
+      <b>Perte de connexion</b> : « hors ligne » s'affiche et le plugin réessaie seul (5, 10, 20, puis toutes les 30 s) : l'affichage revient tout seul quand le wifi repart.</p>
+    </details>
+    <details>
+      <summary>Où trouver la clé API ?</summary>
+      <p>Connectez-vous sur aprs.fi → Mon compte → « API key ».</p>
+    </details>
+    <details>
+      <summary>D'où vient la tension ?</summary>
+      <p>aprs.fi ne fournit pas la télémétrie. La tension est lue dans le commentaire ou le statut de la station (ex. « 12.4V », « Batt=3.9V »). Si la station ne l'y écrit pas, rien n'est affiché.</p>
+    </details>
+  </sdpi-item>
+</body>
+</html>
